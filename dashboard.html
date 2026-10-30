@@ -19,6 +19,7 @@
       --shadow: 0 20px 60px rgba(0,0,0,.28);
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0; min-width: 320px; color: var(--text); background: var(--bg);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -26,8 +27,9 @@
       background-size: auto, 34px 34px;
     }
     .shell { width: min(1440px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 44px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
-    .brand { display: flex; align-items: center; gap: 13px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 30px; min-width: 0; }
+    .topbar > *, .brand > * { min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #35507a; border-radius: 13px; background: linear-gradient(145deg, #193a73, #12213b); color: var(--blue); box-shadow: 0 0 24px rgba(76,130,255,.2); }
     .brand-mark svg { width: 22px; }
     .eyebrow { margin: 0 0 3px; color: var(--blue); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
@@ -46,11 +48,11 @@
     .bar { height: 6px; border-radius: 99px; background: #202c41; overflow: hidden; } .bar > i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--blue); transition: width .5s ease; } .bar > i.warn { background: var(--yellow); } .bar > i.danger { background: var(--red); }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .section { padding: 21px; min-width: 0; } .section.full { grid-column: 1 / -1; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; } .section-heading p { color: var(--muted); font-size: 12px; }
-    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .info-item { padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8,14,25,.38); } .info-item label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 7px; } .info-item strong { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-    .storage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .storage { padding: 14px; border: 1px solid var(--line); border-radius: 13px; } .storage-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 13px; } .storage-name { font-weight: 650; font-size: 13px; } .storage-detail { margin-top: 10px; display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; min-width: 0; } .section-heading > * { min-width: 0; } .section-heading p { color: var(--muted); font-size: 12px; text-align: right; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .info-item { min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8,14,25,.38); } .info-item label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 7px; } .info-item strong { display: block; min-width: 0; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .storage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .storage { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 13px; } .storage-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; min-width: 0; } .storage-name { min-width: 0; overflow-wrap: anywhere; font-weight: 650; font-size: 13px; } .storage-detail { margin-top: 10px; display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
     .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 99px; background: rgba(73,216,154,.1); color: var(--green); font-size: 11px; font-weight: 700; } .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; } .status-pill.off { color: var(--red); background: rgba(255,110,127,.1); } .status-pill.neutral { color: var(--yellow); background: rgba(255,203,102,.1); }
-    .service-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; } .service { display: flex; justify-content: space-between; align-items: center; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; } .service-name { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #cdd8ea; font-size: 13px; }
+    .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .service { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-width: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; } .service-name { min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #cdd8ea; font-size: 13px; }
     .network-table { width: 100%; border-collapse: collapse; font-size: 12px; } .network-table th { padding: 0 10px 10px; color: var(--muted); text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; } .network-table td { padding: 13px 10px; border-top: 1px solid var(--line); } .network-table td:not(:first-child) { color: #bdc9dc; } .network-table .interface { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 650; } .empty { color: var(--muted); text-align: center; padding: 22px; }
     .skeleton { color: transparent !important; border-radius: 5px; background: linear-gradient(90deg, #1b273b 25%, #26354d 50%, #1b273b 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; } @keyframes shimmer { to { background-position: -200% 0; } }
     .error-note { display: none; margin-top: 12px; color: var(--red); font-size: 12px; } body.has-error .error-note { display: block; }
