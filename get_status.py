@@ -74,8 +74,8 @@ def get_resources():
 
 PATHS={
     "system":"/",
-    "hdd_sftp":"/mnt/HDD-sftp",
-    "hdd_dev":"/mnt/HDD-Dev"
+    "RAID5":"/mnt/hdd_raid5",
+    "hdd_1tb":"/mnt/hdd_alone_1tb"
 }
 def get_storage():
     mounts = {
